@@ -1,0 +1,311 @@
+1/1/26 (2637)
+Bus (KMK - CDM) - 20
+Train (CDM - TRI) - 153
+Train (CDM - AMD) - 2464
+
+2/1/26 (40)
+Water bottle - 40
+
+3/1/26 (830)
+Water Bottle - 20
+breakfast - 50
+Lunch - 150
+Tea - 10
+Auto to PG - 600
+
+4/1/26 (300)
+Dinner - 300
+
+6/1/26 (390)
+Cloth drawer - 320
+Fruits - 70
+
+7/1/26 (409)
+Hot Nutella - 246
+Cancellation cost - 14
+Patti recharge - 149
+
+8/1/26 (831)
+Coffee - 20
+Coffee - 42
+Fruits - 70
+Appa recharge - 699
+
+9/1/26 (162)
+Badam milk - 30
+Coffee - 42
+Hot chocolate - 90
+
+10/1/26 (70)
+Corn - 50
+Tea - 20
+
+11/1/26 (1100)
+Coffee - 15
+Haircut - 200
+Movie dhurandhar - 315
+burger - 320 
+travel - 60 
+Dinner - 190
+
+12/1/26 (294)
+Fruits - 70
+Tea - 35
+Recharge mom - 189
+
+13/1/26 (112)
+Badam milk - 30
+Bread Bajji - 20
+Omlette - 62
+
+14/1/26 (620)
+Pizza - 300
+Briyani - 250
+Ice cream - 70
+
+15/1/26 (115)
+Coffee - 15
+Chocolate - 85
+Badam milk - 15
+
+16/1/26 (392)
+Coffee - 15
+Omlette - 112
+Hot chocolate - 210
+Snickers - 55
+
+17/1/26 (250)
+Coffee - 20
+Fruits - 70
+Kit kat waffle - 160
+
+18/1/26 (409)
+Breakfast - 179 
+Tea - 20
+chocolate - 20
+dinner - 120
+Ice cream - 70
+
+19/1/26 (150)
+Fruits - 70
+Tea - 60
+Samosa - 20
+
+20/1/26 (40)
+Coffee - 20
+Chocolate - 20
+
+21/1/26 (100)
+Idly - 60
+Coffee - 20
+Chocolate - 20
+
+22/1/26 (70)
+Fruits - 70
+Coffee - 20
+
+23/1/26 (150)
+Fruits - 70
+Icecream - 80
+
+24/1/26 (333)
+Fruits - 100
+Coffee - 129
+Ice cream - 70
+Eggs - 18
+Travel - 16
+
+25/1/26 (898)
+Biscuits - 224
+Lunch - 255
+Coffee - 30
+Dinner - 389
+
+26/1/26 (9)
+Egg - 9
+
+27/1/26 (96)
+Fruits - 70
+Popcorn - 26
+
+28/1/26 (70)
+Fruits - 70
+Recharge - 899
+
+29/1/26 (70)
+Fruits - 70
+
+30/1/26 (167)
+Patti recharge - 147
+Coffee - 20
+
+31/1/26 (846)
+Laptop table - 701
+Cold coffee - 90
+Don't know - 55
+
+1/2/26 (439)
+Eggs - 20
+Dinner - 270
+groceries - 149 
+
+2/2/26 (257)
+Fruits - 70
+Coffee - 47
+Tempered glass - 150
+
+3/2/26 (90)
+Fruits - 70
+Coffee - 20
+
+4/2/26 (126)
+Eggs - 20
+Dates - 106
+
+5/2/26 (1093.54)
+Fruits - 70
+MS7 nptel - 1003.54
+Coffee - 20
+
+6/2/26 (262)
+Fruits - 70
+Idly - 40
+Coffee - 20
+Play court - 112
+Eggs - 20
+
+7/2/26 (482)
+Fruits - 70
+Haircut - 200
+Cold coffee - 70
+omlette - 62
+Ice cream - 80
+
+8/2/26 (1064)
+Phone case - 295
+Zoo travel - 134
+Amul - 60
+Ticket - 73
+Lunch - 314
+Dinner - 188
+
+9/2/26 (793)
+Hot Nutella - 231
+Snacks - 562
+
+10/2/26 (190)
+Coffee - 20
+Sugarcane juice - 20
+Ott play - 150
+
+11/2/26 (180)
+Fruits - 100
+Sugarcane - 20
+Coffee - 20
+Chips - 20
+Bajji - 20
+
+12/2/26 (162)
+Idli - 60
+Coffee - 20
+Omlette - 62
+Peanut - 20
+
+13/2/26 (260)
+Sugarcane juice - 20
+Coffee - 20
+ bread bajji - 40
+Coffee shake - 40
+Ice cream - 160
+
+14/2/26 (319)
+Fruits - 70
+Sugarcane juice - 20
+Pizza - 189
+Amul milkshake - 40
+
+15/2/26 (875.49)
+Egg biryani - 123.49
+Coffee - 45
+Mutton biryani - 487
+Cookies - 150
+Waffle - 70
+
+16/2/26 (11543)
+Sugarcane juice - 20
+Omlette - 62
+Flight - 11461
+
+17/2/26 (160)
+Sugarcane juice - 20
+Coffee - 20
+Banana chips - 20
+Pizza - 100
+
+18/2/26 (143)
+Fruits - 70
+Sugarcane juice - 30
+Popcorn - 43
+
+19/2/26 (30)
+Sugarcane juice - 30
+
+20/2/26 (182)
+Fruits - 70
+Sugarcane juice - 30
+Omlette - 62
+Peanut - 20
+
+21/2/26 (805.90)
+Fruits 70
+Hot Nutella 231
+Movie (sinnners IMAX) - 504.90
+
+22/2/26 (1153.54)
+Lunch - 191.54
+Travel - 118
+Dinner - 272
+Icecream - 386
+Snacks - 186
+
+23/2/26 (120)
+Coffee - 20
+Sugarcane juice 30
+Fruits 70
+
+24/2/26 (599)
+Patti recharge - 439
+Burger - 50
+mongo juice - 40
+waffle - 70
+
+25/2/26 (120)
+Idly - 60
+Sugarcane juice - 40
+Coffee - 20
+
+
+26/2/26 (696)
+Fruits - 70
+Tea - 10
+snacks - 40
+Biscuts to home - 297
+Sugarcane juice - 20
+Waffle - 70
+Amma recharge - 189
+
+27/2/26 (3958)
+Fruits - 70
+Sweets - 3888
+
+28/2/26 (660)
+Travel to airport - 115
+Travel to kcbt - 40
+Dinner - 200
+Hot chocolate - 60
+Ticket - 200
+Water - 25
+cake - 20
+
+2/3/26 (407)
+Appa T shirt - 407

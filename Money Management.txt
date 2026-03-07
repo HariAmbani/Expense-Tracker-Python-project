@@ -1,0 +1,352 @@
+Money Management
+
+January 2026
+
+1/1/26 (2637)
+Bus (KMK - CDM) - 20
+Train (CDM - TRI) - 153
+Train (CDM - AMD) - 2464
+
+2/1/26 (40)
+Water bottle - 40
+
+3/1/26 (830)
+Water Bottle - 20
+breakfast - 50
+Lunch - 150
+Tea - 10
+Auto to PG - 600
+
+4 (300)
+Dinner - 300
+
+6 (390)
+Cloth drawer - 320
+Fruits - 70
+
+7 (409)
+Hot Nutella - 246
+Cancellation cost - 14
+Patti recharge - 149
+
+8 (831)
+Coffee - 20
+Coffee - 42
+Fruits - 70
+Appa recharge - 699
+
+9 (162)
+Badam milk - 30
+Coffee - 42
+Hot chocolate - 90
+
+10 (70)
+Corn - 50
+Tea - 20
+
+11 (1100)
+Coffee - 15
+Haircut - 200
+Movie dhurandhar - 315
+burger - 320 
+travel - 60 
+Dinner - 190
+
+12 (294)
+Fruits - 70
+Tea - 35
+Recharge mom - 189
+
+13 (112)
+Badam milk - 30
+Bread Bujji - 20
+Omlette - 62
+
+14 (620)
+Pizza - 300
+Briyani - 250
+Ice cream - 70
+
+15 (115)
+Coffee - 15
+Chocolate - 85
+Badam milk - 15
+
+16 (392)
+Coffee - 15
+Omlette - 112
+Hot chocolate - 210
+Snickers - 55
+
+17 (250)
+Coffee - 20
+Fruits - 70
+Kit kat waffle - 160
+
+18 (409)
+Breakfast - 179 
+Tea(2) and munch - 40
+Onion uttapam - 120
+Ice cream - 70
+
+19 (150)
+Fruits - 70
+Tea (2) - 60
+Samosa - 20
+
+20 (40)
+Coffee - 20
+Chocolate - 20
+
+21 (100)
+Idly - 60
+Coffee - 20
+Chocolate - 20
+
+22 (70)
+Fruits - 70
+Coffee - 20
+
+23 (150)
+Fruits - 70
+Icecream - 80
+
+24 (333)
+Fruits - 100
+Coffee - 129
+Ice cream - 70
+Eggs - 18
+Travel - 16
+
+25 (898)
+Biscuits - 224
+Lunch - 255
+Coffee - 30
+Dinner - 389
+
+26 (9)
+Egg - 9
+
+27(96)
+Fruits - 70
+Popcorn - 26
+
+28 (70)
+Fruits - 70
+Recharge - 899
+
+29 (70)
+Fruits - 70
+
+30 (167)
+Patti recharge - 147
+Coffee - 20
+
+31 (846)
+Laptop table - 701
+Cold coffee - 90
+Don't know - 55
+
+Jan 2026 Total - 12948
+travel - 3507
+
+February 2026
+
+1 (439)
+Eggs - 20
+Dinner - 270
+Soap + others - 149 
+
+2 (257)
+Fruits - 70
+Coffee - 47
+Tempered glass - 150
+
+3 (90)
+Fruits - 70
+Coffee - 20
+
+4 (126)
+Eggs - 20
+Dates - 106
+
+5 (1093.54)
+Fruits - 70
+MS7 nptel - 1003.54
+Coffee - 20
+
+6 (262)
+Fruits - 70
+Idly - 40
+Coffee - 20
+Play court - 112
+Eggs - 20
+
+7 (482)
+Fruits - 70
+Haircut - 200
+Cold coffee - 70
+omlette - 62
+Ice cream - 80
+
+8 (1064)
+Phone case - 295
+Zoo travel - 134
+Amul - 60
+Ticket - 73
+Lunch - 314
+Dinner - 188
+
+9 (793)
+Hot Nutella - 231
+Snacks - 562
+
+10 (190)
+Coffee - 20
+Sugarcane juice - 20
+Ott play - 150
+
+11 (180)
+Fruits - 100
+Sugarcane - 20
+Coffee - 20
+Chips - 20
+Bajji - 20
+
+12 (162)
+Idli - 60
+Coffee - 20
+Omlette - 62
+Peanut - 20
+
+13 (260)
+Sugarcane juice - 20
+Coffee+ bread bajji - 40
+Coffee shake - 40
+Ice cream - 160
+
+14 (319)
+Fruits - 70
+Sugarcane juice - 20
+Pizza - 189
+Amul milkshake - 40
+
+18517.54
+
+15 (875.49)
+Egg biryani - 123.49
+Coffee(45) - 25 + 20
+Mutton biryani - 487
+Cookies - 150
+Waffle - 70
+
+16 (11543)
+Sugarcane juice - 20
+Omlette - 62
+Flight - 11461
+
+17 (160)
+Sugarcane juice - 20
+Coffee - 20
+Banana chips - 20
+Pizza - 100
+
+18 (143)
+Fruits - 70
+Sugarcane juice - 30
+Popcorn - 43
+
+19 (30)
+Sugarcane juice - 30
+
+20 (182)
+Fruits - 70
+Sugarcane juice - 30
+Omlette - 62
+Peanut - 20
+
+21 (805.90)
+Fruits 70
+Hot Nutella 231
+Movie (sinnners IMAX) - 504.90
+
+22 (1153.54)
+Lunch - 191.54
+Travel (118) : 60+58
+Dinner - 272
+Icecream (386) - 200+186
+Snacks - 186
+
+23 (120)
+Coffee - 20
+Sugarcane juice 30
+Fruits 70
+
+24 (599)
+Patti recharge - 439
+Burger - 50
+mongo juice - 40
+waffle - 70
+
+25 (120)
+Idly - 60
+Sugarcane juice - 40
+Coffee - 20
+
+
+26 (696)
+Fruits - 70
+Tea + snacks - 50
+Biscuts to home - 297
+Sugarcane juice - 20
+Waffle - 70
+Amma recharge - 189
+
+27 (3958)
+Fruits - 70
+Sweets (3888) - 2700 + 1188
+
+28 (660)
+Travel to airport - 115
+Travel to kcbt - 40
+Dinner - 200
+Hot chocolate - 60
+Ticket - 200
+Water + cake - 45
+
+39721.47
+
+
+Feb total - 26773.47
+
+March 
+
+2 (407)
+Appa T shirt 
+
+March total - 407
+
+Grand total - 40128.47
+
+------------------------
+
+categories
+
+"food" - breakfast, lunch, dinner, water bottle, water, briyani, burger, pizza, onion uttapam
+"snacks" - snacks, biscuts, chocolates, corn, egg, omlette, bread bajji, bajji, samosa, snickers, waffle, ice creams, popcorn, chips, peanuts, sweets, 
+"beverages" - tea, coffee, hot chocolate, hot Nutella, sugarcane juice, badam milk, mango juice, cold coffee, amul, 
+"fruits and nuts" - fruits, cashews, 
+"travel" - Bus, Train, Auto, others I mentioned along travel along with some other detail, flight
+"rent"
+"movies" - I will mention movie before movie name
+"accessories" - tempered glass
+"devices" - cloth drawer, laptop table
+"recharge" - recharge with no other details like appa, amma, patti, ott play,
+"textile"
+"essentials" - haircut, soap, 
+"studies" - NPTEL
+"lend"
+"outings" - play court, zoo, mueseum
+"hospital and medicals"
+"family & friends" - appa, amma, friends, patti, recharge with some other details like amma, patti, appa 
+"other" - dont know
