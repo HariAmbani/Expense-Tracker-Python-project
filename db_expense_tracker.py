@@ -2,6 +2,7 @@ from collections import defaultdict
 from db import get_connection
 import os
 from datetime import date as dt
+from datetime import datetime
 
 class Expense_Tracker:
     def __init__(self):
@@ -133,7 +134,7 @@ class Expense_Tracker:
 
         print("Expense added successfully.")
                 
-    def modify_add_expense(self, expense_id, new_amount):
+    def update_particular_product_expense(self, expense_id, new_amount):
         conn = get_connection()
         cur = conn.cursor()
 
@@ -147,7 +148,39 @@ class Expense_Tracker:
         cur.close()
         conn.close()
 
-    print("Expense updated successfully.")
+        print("Expense updated successfully.")
+    
+    def delete_entire_day_expense(self, year, month, date):
+        conn = get_connection()
+        cur = conn.cursor()
+
+        full_date = dt(int(year), int(month), int(date))
+
+        cur.execute("""
+            DELETE FROM expenses
+            WHERE expense_date = %s
+        """, (full_date,))
+
+        conn.commit()
+        cur.close()
+        conn.close()
+
+        print(f"All expenses on {full_date} deleted successfully.")
+    
+    def delete_particular_product_expense(self, expense_id):
+        conn = get_connection()
+        cur = conn.cursor()
+
+        cur.execute("""
+            DELETE FROM expenses
+            WHERE id = %s
+        """, (expense_id,))
+
+        conn.commit()
+        cur.close()
+        conn.close()
+
+        print("Expense deleted successfully.")
     
     def modify_entire_day_expense(self, year, month, date):
         conn = get_connection()
@@ -168,11 +201,25 @@ class Expense_Tracker:
         conn.close()
 
         print(f"All expenses on {full_date} deleted and new products added successfully.")
-        
-    def show_products(self, year, month, date):
-        print(f"\n\nExpenses on {date}\n\n")
-        print(self.expense_dict[year][month][date])
-        print(f"Total expenses of {date} = ", self.expense_dict[year][month]["date_totals"][date])
+    
+    def shift_entire_day_expense(self, year, month, date, new_date):
+        conn = get_connection()
+        cur = conn.cursor()
+
+        old_full_date = dt(int(year), int(month), int(date))
+        new_full_date = dt(int(year), int(month), int(new_date))
+
+        cur.execute("""
+            UPDATE expenses
+            SET expense_date = %s
+            WHERE expense_date = %s
+        """, (new_full_date, old_full_date))
+
+        conn.commit()
+        cur.close()
+        conn.close()
+
+        print(f"All expenses shifted from {old_full_date} to {new_full_date} successfully.")
         
     def grant_total(self):
         conn = get_connection()
@@ -249,6 +296,80 @@ class Expense_Tracker:
         cur.close()
         conn.close()
     
+    def view_all_expenses_with_products(self):
+        conn = get_connection()
+        cur = conn.cursor()
+
+        # 1️⃣ Grand Total
+        cur.execute("SELECT SUM(amount) FROM expenses")
+        grand_total = cur.fetchone()[0] or 0
+
+        print("\n========== EXPENSES WITH PRODUCTS ==========\n")
+        print(f"Grand Total: ₹{grand_total}\n")
+
+        # 2️⃣ Year totals
+        cur.execute("""
+            SELECT EXTRACT(YEAR FROM expense_date) AS year,
+                SUM(amount)
+            FROM expenses
+            GROUP BY year
+            ORDER BY year
+        """)
+
+        years = cur.fetchall()
+
+        for year, year_total in years:
+            year = int(year)
+            print(f"{year} - ₹{year_total}")
+
+            # 3️⃣ Month totals
+            cur.execute("""
+                SELECT EXTRACT(MONTH FROM expense_date) AS month,
+                    SUM(amount)
+                FROM expenses
+                WHERE EXTRACT(YEAR FROM expense_date) = %s
+                GROUP BY month
+                ORDER BY month
+            """, (year,))
+
+            months = cur.fetchall()
+
+            for month, month_total in months:
+                month = int(month)
+                print(f"    Total spent on Month {month} of {year} - ₹{month_total}")
+
+                # 4️⃣ Day totals
+                cur.execute("""
+                    SELECT expense_date,
+                        SUM(amount)
+                    FROM expenses
+                    WHERE EXTRACT(YEAR FROM expense_date) = %s
+                    AND EXTRACT(MONTH FROM expense_date) = %s
+                    GROUP BY expense_date
+                    ORDER BY expense_date
+                """, (year, month))
+
+                days = cur.fetchall()
+
+                for day, day_total in days:
+                    print(f"        {day} - ₹{day_total}")
+
+                    # 5️⃣ Products inside that day
+                    cur.execute("""
+                        SELECT product_name, amount
+                        FROM expenses
+                        WHERE expense_date = %s
+                        ORDER BY product_name
+                    """, (day,))
+
+                    products = cur.fetchall()
+
+                    for product, amount in products:
+                        print(f"            {product} - ₹{amount}")
+            print()
+        cur.close()
+        conn.close()
+    
     def date_summary(self, year, month, date):
         conn = get_connection()
         cur = conn.cursor()
@@ -265,6 +386,16 @@ class Expense_Tracker:
 
         for row in rows:
             print(f"ID: {row[0]} | Product: {row[1]} | ₹{row[2]} | Category: {row[3]}")
+        
+        #find the total amount spent on that day
+        cur.execute("""
+            SELECT SUM(amount)
+            FROM expenses
+            WHERE expense_date = %s
+        """, (f"{year}-{month}-{date}",))
+
+        day_total = cur.fetchone()[0] or 0
+        print(f"\nTotal expenses : ₹{day_total}")
 
         cur.close()
         conn.close()
@@ -286,6 +417,54 @@ class Expense_Tracker:
             total = 0
 
         print(f"\nTotal for {year} - {month}: ₹{total}")
+
+        cur.close()
+        conn.close()
+    
+    def monthly_summary_with_product_details(self, year, month):
+        conn = get_connection()
+        cur = conn.cursor()
+
+        # Month total
+        cur.execute("""
+            SELECT SUM(amount)
+            FROM expenses
+            WHERE EXTRACT(YEAR FROM expense_date) = %s
+            AND EXTRACT(MONTH FROM expense_date) = %s
+        """, (year, month))
+
+        month_total = cur.fetchone()[0] or 0
+
+        print(f"\n========== {year}-{month} EXPENSE SUMMARY ==========\n")
+        print(f"Month Total of {year}-{month} : ₹{month_total}\n")
+
+        # Day totals
+        cur.execute("""
+            SELECT expense_date, SUM(amount)
+            FROM expenses
+            WHERE EXTRACT(YEAR FROM expense_date) = %s
+            AND EXTRACT(MONTH FROM expense_date) = %s
+            GROUP BY expense_date
+            ORDER BY expense_date
+        """, (year, month))
+
+        days = cur.fetchall()
+
+        for day, day_total in days:
+            print(f"{day} - ₹{day_total}")
+
+            # Products inside that day
+            cur.execute("""
+                SELECT product_name, amount
+                FROM expenses
+                WHERE expense_date = %s
+                ORDER BY product_name
+            """, (day,))
+
+            products = cur.fetchall()
+
+            for product, amount in products:
+                print(f"    {product} - ₹{amount}")
 
         cur.close()
         conn.close()
@@ -312,6 +491,149 @@ class Expense_Tracker:
         cur.close()
         conn.close()
     
+    def yearly_summary_with_product_details(self, year):
+        conn = get_connection()
+        cur = conn.cursor()
+
+        # Year total
+        cur.execute("""
+            SELECT SUM(amount)
+            FROM expenses
+            WHERE EXTRACT(YEAR FROM expense_date) = %s
+        """, (year,))
+
+        year_total = cur.fetchone()[0] or 0
+
+        print(f"\n========== {year} EXPENSE SUMMARY ==========\n")
+        print(f"Year Total: ₹{year_total}\n")
+
+        # Month totals
+        cur.execute("""
+            SELECT EXTRACT(MONTH FROM expense_date) AS month,
+                SUM(amount)
+            FROM expenses
+            WHERE EXTRACT(YEAR FROM expense_date) = %s
+            GROUP BY month
+            ORDER BY month
+        """, (year,))
+
+        months = cur.fetchall()
+
+        for month, month_total in months:
+            month = int(month)
+            print(f"Total spent on Month {month} of {year} - ₹{month_total}")
+
+            # Day totals
+            cur.execute("""
+                SELECT expense_date, SUM(amount)
+                FROM expenses
+                WHERE EXTRACT(YEAR FROM expense_date) = %s
+                AND EXTRACT(MONTH FROM expense_date) = %s
+                GROUP BY expense_date
+                ORDER BY expense_date
+            """, (year, month))
+
+            days = cur.fetchall()
+
+            for day, day_total in days:
+                print(f"    {day} - ₹{day_total}")
+
+                # Products inside that day
+                cur.execute("""
+                    SELECT product_name, amount
+                    FROM expenses
+                    WHERE expense_date = %s
+                    ORDER BY product_name
+                """, (day,))
+
+                products = cur.fetchall()
+
+                for product, amount in products:
+                    print(f"        {product} - ₹{amount}")
+
+            print()
+
+        cur.close()
+        conn.close()
+    
+    def expense_product_analyzer(self, start_date, end_date, products):
+        conn = get_connection()
+        cur = conn.cursor()
+        
+        cur.execute("""
+                    SELECT expense_date, product_name, amount
+                    FROM expenses
+                    WHERE expense_date BETWEEN %s AND %s
+                    AND product_name = ANY(%s)
+                    ORDER BY expense_date
+                    """, (start_date, end_date, products))
+        
+        rows = cur.fetchall()
+        
+            # Calculate total
+        total_amount = sum(row[2] for row in rows)
+
+        # Format dates for display
+        start_fmt = datetime.strptime(start_date, "%Y-%m-%d").strftime("%d-%m-%Y")
+        end_fmt = datetime.strptime(end_date, "%Y-%m-%d").strftime("%d-%m-%Y")
+
+        print(f"\nExpense analysis on given products from {start_fmt} to {end_fmt}\n")
+        print(f"total expense spent : ₹{total_amount}\n")
+
+        current_date = None
+
+        for expense_date, product, amount in rows:
+
+            date_str = expense_date.strftime("%d-%m-%Y")
+
+            if current_date != date_str:
+                print(date_str)
+                current_date = date_str
+
+            print(f"        {product} - ₹{amount}")
+
+        cur.close()
+        conn.close()
+    
+    def expense_category_analyzer(self, start_date, end_date, categories):
+        conn = get_connection()
+        cur = conn.cursor()
+        
+        cur.execute("""
+                    SELECT expense_date, category, amount
+                    FROM expenses
+                    WHERE expense_date BETWEEN %s AND %s
+                    AND category = ANY(%s)
+                    ORDER BY expense_date
+                    """, (start_date, end_date, categories))
+        
+        rows = cur.fetchall()
+        
+            # Calculate total
+        total_amount = sum(row[2] for row in rows)
+
+        # Format dates for display
+        start_fmt = datetime.strptime(start_date, "%Y-%m-%d").strftime("%d-%m-%Y")
+        end_fmt = datetime.strptime(end_date, "%Y-%m-%d").strftime("%d-%m-%Y")
+
+        print(f"\nExpense analysis on given categories from {start_fmt} to {end_fmt}\n")
+        print(f"total expense spent : ₹{total_amount}\n")
+
+        current_date = None
+
+        for expense_date, category, amount in rows:
+
+            date_str = expense_date.strftime("%d-%m-%Y")
+
+            if current_date != date_str:
+                print(date_str)
+                current_date = date_str
+
+            print(f"        {category} - ₹{amount}")
+
+        cur.close()
+        conn.close()
+        
 def clear_screen():
     os.system('cls' if os.name == 'nt' else 'clear')
         
@@ -330,10 +652,12 @@ def main():
         print("press 1 : to add expenses of new day")
         print("press 2 : to change month")
         print("press 3 : to change year and month")
-        print("press 4 : to view the expenses made")
-        print("press 5 : to modify record on particular day")
-        print("press 6 : to exit")
-        
+        print("press 4 : to view the expenses made on this month")
+        print("press 5 : expense analysis based on products and categories")
+        print("press 6 : to view the expenses chart")
+        print("press 7 : to modify record on particular day")
+        print("press 8 : to exit")
+
         user_choice = int(input("\nenter your choice : "))
         
         match user_choice:
@@ -344,87 +668,159 @@ def main():
             case 3:
                 expense_obj.modify_year()
             case 4:
-                print("\n\npress 1 : to view expenses on particular day")
-                print("press 2 : to view expenses of current month")
-                print("press 3 : to view expenses of current year")
-                print("press 4 : to view of particular month of year")
-                print("press 5 : to view expenses of particular year")
-                print("press 6 : to view entire transaction history\n\n")
+                expense_obj.monthly_summary_with_product_details(expense_obj.year, expense_obj.month)
+            case 5:
+                print("\n\nSelect Timeline for the expenses analysis\n\n")
+                print("press 1 : From date (YYYY-MM-DD) to date (YYYY-MM-DD)")
+                print("press 2 : from month of year (YYYY-MM) to month of year (YYYY-MM)")
+                timeline = int(input("\nEnter your choice : "))
                 
+                match timeline:
+                    case 1:
+                        start_date = input("Enter start date (YYYY-MM-DD) : ")
+                        end_date = input("Enter end date (YYYY-MM-DD) : ")
+                    case 2:
+                        start_month = input("Enter start month (YYYY-MM) : ")
+                        end_month = input("Enter end month (YYYY-MM) : ")
+                        
+                        start_date = start_month+"-01" 
+                        
+                        if end_month.split("-")[1] in ("01", "03", "05", "07", "08", "10", "12"):
+                            end_date = end_month+"-31"
+                        if end_month.split("-")[1] in ("04", "06", "09", "11"):
+                            end_date = end_month+"-30"
+                        if end_month.split("-")[1] == "02":
+                            year = int(end_month.split("-")[0])
+                            if (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0):
+                                end_date = end_month+"-29"
+                            else:
+                                end_date = end_month+"-28"
+
+                print("\n\nSelect the requirement for the expenses analysis\n\n")
+                print("press 3 : Based on PRODUCT NAME")
+                print("press 4 : Based on CATEGORIES")
+                        
+                requirement = int(input("\nEnter your choice : "))
+                        
+                match requirement:
+                    case 3:
+                        products = []
+                        prod = input("Enter the first product name : ")
+                        products.append(prod)
+                        while prod.lower() != "y":
+                            prod = input("Enter another product name (or y to finish) : ")
+                            products.append(prod)
+                        expense_obj.expense_product_analyzer(start_date, end_date, products)
+                        
+                    case 4:
+                        categories = []
+                        cat = input("Enter the first category name : ")
+                        categories.append(cat)
+                        while cat.lower() != "y":
+                            cat = input("Enter another category name (or y to finish) : ")
+                            categories.append(cat)   
+                        expense_obj.expense_category_analyzer(start_date, end_date, categories)            
+                
+            case 6:
+                print("\n\n To view expenses of\n\n")
+                print("press 1  : particular day")
+                print("press 2  : current month")
+                print("press 3  : current month with product details")
+                print("press 4  : current year")
+                print("press 5  : current year with product details")
+                print("press 6  : particular month of year")
+                print("press 7  : particular month of year with product details")
+                print("press 8  : particular year")
+                print("press 9  : particular year with product details")
+                print("press 10 : entire transaction history")
+                print("press 11 : entire transaction history with product details")
+                print("press 12 : to exit\n")
+                print("Note : for particular month and year details you will be asked to enter the month and year respectively\n\n")
+
                 choice = int(input("Enter your choice : "))
                 
                 match choice:
                     case 1:
                         year = input("Enter year (YYYY) : ")
                         month = input("Enter month (MM) : ")
-                        date = input("Enter Date (DD) : ")
+                        date = input("Enter Date (DD)   : ")
                         expense_obj.date_summary(year, month, date)
                     case 2:
                         expense_obj.monthly_summary(expense_obj.year, expense_obj.month)
                     case 3:
-                        expense_obj.yearly_summary(expense_obj.year)
+                        expense_obj.monthly_summary_with_product_details(expense_obj.year, expense_obj.month)
                     case 4:
+                        expense_obj.yearly_summary(expense_obj.year)
+                    case 5:
+                        expense_obj.yearly_summary_with_product_details(expense_obj.year)
+                    case 6:
                         year = input("Enter year (YYYY) : ")
                         month = input("Enter month (MM) : ")
                         expense_obj.monthly_summary(year, month)
-                    case 5:
+                    case 7:
+                        year = input("Enter year (YYYY) : ")
+                        month = input("Enter month (MM) : ")
+                        expense_obj.monthly_summary_with_product_details(year, month)
+                    case 8:
                         year = input("Enter year (YYYY) : ")
                         expense_obj.yearly_summary(year)
-                    case 6:
+                    case 9:
+                        year = input("Enter year (YYYY) : ")
+                        expense_obj.yearly_summary_with_product_details(year)
+                    case 10:
                         expense_obj.view_all_expenses()
+                    case 11:
+                        expense_obj.view_all_expenses_with_products()
+                    case 12:
+                        continue
                     case _ :
                         print("invalid input")
-            case 5:
+            
+            case 7:
                 print("\nEnter year then month then date to modify the product details")
                 year = input("Enter the year (YYYY) : ")
                 month = input("Enter the month (MM) : ")
-                date = input("Enter the date (DD) : ")
+                date = input("Enter the date (DD)   : ")
 
                 entire_day = int(input(
-                    "\npress 1 : to modify the entire day expenses\n"
-                    "press 2 : to modify particular product details\n\n"
+                    "\npress 1 : to update particular product details \n"
+                    "press 2 : to delete particular product details\n"
+                    "press 3 : to delete entire day expenses\n"
+                    "press 4 : to shift the expenses of that day to another day\n"
+                    "press 5 : to modify the entire day expenses\n"
+                    "press 6 : to exit\n\n"
                     "enter your choice : "
                 ))
-
-                if entire_day == 1:
-                    expense_obj.modify_entire_day_expense(year, month, date)
-
-                elif entire_day == 2:
-                    # Show expenses with IDs
-                    conn = get_connection()
-                    cur = conn.cursor()
-
-                    full_date = dt(int(year), int(month), int(date))
-
-                    cur.execute("""
-                        SELECT id, product_name, amount, category
-                        FROM expenses
-                        WHERE expense_date = %s
-                    """, (full_date,))
-
-                    rows = cur.fetchall()
-
-                    if not rows:
-                        print("No expenses found for this date.")
-                    else:
-                        print("\nExpenses on", full_date)
-                        for row in rows:
-                            print(f"ID: {row[0]} | Product: {row[1]} | ₹{row[2]} | Category: {row[3]}")
-
+                
+                match entire_day:
+                    case 1:
+                        expense_obj.date_summary(year, month, date)
                         expense_id = int(input("\nEnter the ID of the expense to modify: "))
-                        new_amount = float(input("Enter the new amount: "))
+                        new_amount = float(input("\nEnter the new amount: "))
+                        expense_obj.update_particular_product_expense(expense_id, new_amount)
 
-                        expense_obj.modify_add_expense(expense_id, new_amount)
-
-                        print("Successfully updated.")
-
-                    cur.close()
-                    conn.close()
-
-                else:
-                    print("Invalid choice.")
+                    case 2:
+                        expense_obj.date_summary(year, month, date)
+                        expense_id = int(input("\nEnter the ID of the expense to modify: "))
+                        expense_obj.delete_particular_product_expense(expense_id)
                     
-            case 6:
+                    case 3:
+                        expense_obj.delete_entire_day_expense(year, month, date)
+                        
+                    case 4:
+                        new_date = input("\nEnter the new date to shift the expenses (DD) : ")
+                        expense_obj.shift_entire_day_expense(year, month, date, new_date)
+                        
+                    case 5:
+                        expense_obj.modify_entire_day_expense(year, month, date)
+                        
+                    case 6:
+                        continue
+
+                    case _ :
+                        print("Invalid choice.")
+                    
+            case 8:
                 print("programming exiting")
                 print("exited")
                 
