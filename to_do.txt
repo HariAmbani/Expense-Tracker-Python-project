@@ -1,0 +1,11 @@
+-> to display all available categories when category based analysis is selected
+
+-> to automate category selection when inserting products
+
+-> convert all data to lowercase for consistency (all user inputs)
+
+-> ensure end date/month > start date/month for date-based analysis
+
+-> change egg in category to "egg" as substring of product_name for consistency with other products
+
+-> add try catch blocks to handle potential errors during data processing

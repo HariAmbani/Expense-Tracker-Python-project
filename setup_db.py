@@ -22,6 +22,13 @@ CREATE TABLE IF NOT EXISTS expense_app_settings (
 )
 """)
 
+cur.execute("""
+CREATE TABLE IF NOT EXISTS known_categories (
+    id SERIAL PRIMARY KEY,
+    product_name TEXT NOT NULL,
+    category TEXT NOT NULL 
+)""")
+
 conn.commit()
 cur.close()
 conn.close()

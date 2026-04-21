@@ -60,13 +60,14 @@ class Expense_Tracker:
             conn = get_connection()
             cur = conn.cursor()
     
-            self.year = str(input("Enter the year (YYYY) : "))
-            self.month = str(input("\nEnter the Month (MM) : "))
+            self.new_year = str(input("Enter the year (YYYY) : "))
+            self.new_month = str(input("\nEnter the Month (MM) : "))
 
             cur.execute("""
-                INSERT INTO expense_app_settings (current_year, current_month)
-                VALUES (%s, %s)
-            """, (self.year, self.month))
+                UPDATE expense_app_settings 
+                SET current_year = %s, current_month = %s
+                WHERE current_year = %s AND current_month = %s
+            """, (self.new_year, self.new_month, self.year, self.month))
             conn.commit()
             cur.close()
             conn.close()
@@ -79,13 +80,13 @@ class Expense_Tracker:
             conn = get_connection()
             cur = conn.cursor()
             
-            self.month = str(input("Enter the month (MM) : "))
+            self.new_month = str(input("Enter the month (MM) : "))
 
             cur.execute("""
                 UPDATE expense_app_settings
                 SET current_month = %s
-                ORDER BY id DESC LIMIT 1
-            """, (self.month,))
+                WHERE current_month = %s
+            """, (self.new_month, self.month))
             conn.commit()
             cur.close()
             conn.close()
@@ -114,12 +115,25 @@ class Expense_Tracker:
         while (product not in  ("y", "Y")):
             amount = float(input("Amount (₹): "))
 
-            print("\nSelect Category:")
-            for i, cat in enumerate(self.categories, 1):
-                print(f"{i}. {cat}")
+            category = self.get_category_from_known(cur, product)
 
-            cat_choice = int(input("Enter choice: "))
-            category = self.categories[cat_choice - 1]
+            if category:
+                print(f"\n Auto-detected category: {category}")
+            else:
+                print("\n Category not found. Please select the category of the product :")
+
+                for i, cat in enumerate(self.categories, 1):
+                    print(f"{i}. {cat}")
+
+                cat_choice = int(input("Enter choice: "))
+                category = self.categories[cat_choice - 1]
+
+                # Save to known_categories for future
+                cur.execute("""
+                    INSERT INTO known_categories (product_name, category)
+                    VALUES (%s, %s)
+                    ON CONFLICT DO NOTHING
+                """, (product, category))
 
             cur.execute("""
                 INSERT INTO expenses (expense_date, product_name, amount, category)
@@ -465,6 +479,8 @@ class Expense_Tracker:
 
             for product, amount in products:
                 print(f"    {product} - ₹{amount}")
+        
+        print(f"\n\nMonth Total of {year}-{month} : ₹{month_total}\n")
 
         cur.close()
         conn.close()
@@ -633,6 +649,34 @@ class Expense_Tracker:
 
         cur.close()
         conn.close()
+    
+    def get_category_from_known(self, cur, product):
+        # Step 1: exact match
+        cur.execute("""
+            SELECT category FROM known_categories
+            WHERE product_name = %s
+            LIMIT 1
+        """, (product,))
+        
+        result = cur.fetchone()
+        if result:
+            return result[0]
+
+        # Step 2: word-by-word match
+        words = product.split()
+
+        for word in words:
+            cur.execute("""
+                SELECT category FROM known_categories
+                WHERE product_name = %s
+                LIMIT 1
+            """, (word,))
+            
+            result = cur.fetchone()
+            if result:
+                return result[0]
+
+        return None
         
 def clear_screen():
     os.system('cls' if os.name == 'nt' else 'clear')
@@ -640,11 +684,10 @@ def clear_screen():
 def main():
     print("\n    Expense Tracker\n\n")
     expense_obj = Expense_Tracker()
-    expense_obj.initialize()
-    
     user_choice = -1
     
     while user_choice != 6:
+        expense_obj.initialize()
         print("\n\n====================================\n")
         print("\n\nCurrent year : ", expense_obj.year)
         print("Current month : ", expense_obj.month)
